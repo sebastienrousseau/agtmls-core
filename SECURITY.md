@@ -11,7 +11,7 @@ Do not open a public issue.
 
 **Acknowledgement within 48 hours. Initial assessment within 7 days.** If you
 do not hear back in that window, escalate to
-<sebastian.rousseau@gmail.com>.
+[GitHub private reporting](https://github.com/sebastienrousseau/agtmls-core/security/advisories/new).
 
 ## Scope
 
