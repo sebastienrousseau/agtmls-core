@@ -9,6 +9,12 @@ the AgtMLS pre-1.0 policy: increments of exactly `0.0.1` on the `0.0.x` line.
 
 ## [Unreleased]
 
+### Dependencies
+
+- regex 1.13.1 -> 1.13.2 (regex-automata 0.4.19, regex-syntax 0.8.12),
+  sha2 0.11.1 -> 0.11.3 and toml 1.2.1 -> 1.2.3 (toml_parser 1.1.7),
+  lockfile only (Dependabot #33).
+
 ## [0.0.35] - 2026-11-17
 
 **In lockstep with the AgtMLS family.** Every member of the family now
