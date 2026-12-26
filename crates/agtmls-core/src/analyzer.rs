@@ -27,6 +27,47 @@ const AUDITABLE_SUFFIXES: &[&str] = &[
 /// A hostile skill must not be able to exhaust memory during its own audit.
 const MAX_AUDIT_BYTES: u64 = 5 * 1024 * 1024;
 
+/// Number of leading bytes inspected to classify binary files (spec 4.13).
+const BINARY_PROBE_BYTES: usize = 8192;
+
+/// Recognised binary magic prefixes that must skip text-pattern rules.
+const MAGIC_PREFIXES: &[&[u8]] = &[
+    b"\x89PNG\r\n\x1a\n",
+    b"\xff\xd8\xff",
+    b"GIF87a",
+    b"GIF89a",
+    b"%PDF-",
+    b"PK\x03\x04",
+    b"PK\x05\x06",
+    b"\x1f\x8b",
+    b"BZh",
+    b"\xfd7zXZ\x00",
+    b"\x28\xb5\x2f\xfd",
+    b"7z\xbc\xaf\x27\x1c",
+    b"\x7fELF",
+    b"\x00asm",
+    b"SQLite format 3\x00",
+    b"wOFF",
+    b"wOF2",
+    b"OggS",
+    b"fLaC",
+    b"ID3",
+];
+
+/// Return `true` when `bytes` begins with a known binary magic header or
+/// contains a NUL byte in its first 8 KiB (agtmls-spec 4.13).
+#[must_use]
+pub fn is_binary_bytes(bytes: &[u8]) -> bool {
+    let head = &bytes[..bytes.len().min(BINARY_PROBE_BYTES)];
+    if head.contains(&0) {
+        return true;
+    }
+    if MAGIC_PREFIXES.iter().any(|magic| head.starts_with(magic)) {
+        return true;
+    }
+    head.len() >= 12 && head.starts_with(b"RIFF") && &head[8..12] == b"WEBP"
+}
+
 /// One finding.
 #[derive(Debug, Clone, Serialize)]
 pub struct Finding {
@@ -159,6 +200,10 @@ impl Analyzer {
         }
         match std::fs::read(path) {
             Ok(bytes) => {
+                // spec 4.13: binary files must skip text-pattern and steganography rules.
+                if is_binary_bytes(&bytes) {
+                    return Vec::new();
+                }
                 let content = String::from_utf8_lossy(&bytes);
                 self.audit_str(&path.to_string_lossy(), &content)
             }
@@ -498,5 +543,13 @@ pattern = '''(?i)\bignore\s+(?:all\s+)?(?:previous|prior)\s+(?:instructions|rule
             ),
             [3]
         );
+    }
+
+    #[test]
+    fn binary_bytes_skip_text_rules() {
+        assert!(super::is_binary_bytes(b"\x89PNG\r\n\x1a\n\x00data"));
+        assert!(super::is_binary_bytes(b"RIFF\x10\x00\x00\x00WEBP"));
+        assert!(super::is_binary_bytes(b"plain\x00nul"));
+        assert!(!super::is_binary_bytes(b"# Clean markdown\n"));
     }
 }

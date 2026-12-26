@@ -145,6 +145,11 @@ claim nobody checked is the defect the specification exists to prevent.
   never a verdict.
 - Every input is size-capped; symlinks are never followed.
 
+## Implementation plan
+
+Family roadmap, scored audits and cross-repository milestones live in
+[`agtmls/docs/IMPLEMENTATION-PLAN.md`](https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md).
+
 ## Licence
 
 Apache-2.0 OR MIT.
