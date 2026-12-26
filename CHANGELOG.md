@@ -9,6 +9,21 @@ the AgtMLS pre-1.0 policy: increments of exactly `0.0.1` on the `0.0.x` line.
 
 ## [Unreleased]
 
+## [0.0.36] - 2026-12-26
+
+**In lockstep with the AgtMLS family.** Advances `agtmls-core` and
+`agtmls-cli` to `0.0.36`.
+
+### Added
+
+- Binary file detection (`is_binary_bytes`) skipping text security rules (P0.4).
+- Instruction-file and gate-loosening drift analyzer `AGT-DRIFT-001` through
+  `AGT-DRIFT-006` (`drift.rs`) with Python differential parity (P1.26, P1.28).
+- Unicode 16.0.0 emoji base widening for `AGT-STEG-001` (P0.3), verified
+  96/96 across the conformance corpus.
+- OpenSSF Scorecard workflow (`egress-policy: block`) and family plan link
+  (P0.2, P0.8).
+
 ### Dependencies
 
 - regex 1.13.1 -> 1.13.2 (regex-automata 0.4.19, regex-syntax 0.8.12),
