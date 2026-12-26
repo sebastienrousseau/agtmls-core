@@ -40,6 +40,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,6 +85,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -114,6 +116,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -146,6 +149,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -179,6 +183,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # `advisories` is deliberately absent, and it is the check that matters
       # most, so this needs justifying: as of 2026-09 the RustSec database
@@ -214,6 +219,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
@@ -241,6 +247,7 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            api.osv.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0

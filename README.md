@@ -36,7 +36,7 @@
 
 **The agtmls-core ecosystem**
 
-- [The agtmls-core ecosystem](#the-agtmls-core-ecosystem): all eight lockstep AgtMLS repositories
+- [The agtmls-core ecosystem](#the-agtmls-core-ecosystem): all eight lockstep `AgtMLS` repositories
 
 **Library reference**
 
@@ -53,7 +53,7 @@
 - [Development](#development): local commands, tests and CI gates
 - [Security](#security): vulnerability reporting, boundaries and supply-chain controls
 - [Documentation](#documentation): reference docs and shared implementation plan
-- [Stability guarantees](#stability-guarantees): SemVer axis, output stability and toolchain floor
+- [Stability guarantees](#stability-guarantees): `SemVer` axis, output stability and toolchain floor
 - [License](#license)
 
 ---
@@ -210,7 +210,7 @@ See [`DEVELOPMENT.md`](DEVELOPMENT.md) for MSRV, cargo-deny and differential tes
 
 ## Security
 
-Workspace enforces `#![forbid(unsafe_code)]`, cognitive complexity and line limits in `clippy.toml`, `cargo-deny` licence/advisory checks, CycloneDX SBOM + Sigstore build attestations on release, and `harden-runner` `egress-policy: block` in CI.
+Workspace enforces `#![forbid(unsafe_code)]`, cognitive complexity and line limits in `clippy.toml`, `cargo-deny` licence/advisory checks, `CycloneDX` SBOM + Sigstore build attestations on release, and `harden-runner` `egress-policy: block` in CI.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -236,7 +236,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Stability guarantees
 
-- **SemVer axis:** strict `0.0.x` patch line in lockstep across all eight family repos.
+- **`SemVer` axis:** strict `0.0.x` patch line in lockstep across all eight family repos.
 - **MSRV policy:** Rust `1.89.0` floor proven in CI; raised only with a `CHANGELOG.md` entry.
 
 ---
