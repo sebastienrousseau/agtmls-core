@@ -12,22 +12,17 @@ use agtmls_core::advisories::{self, Revocation};
 use agtmls_core::signatures::{self, Status};
 use agtmls_core::{Analyzer, Problem, RuleSet, attestations, digest, lockfile, skill};
 
+mod help;
+
 fn usage() -> ExitCode {
-    eprintln!(
-        "usage:\n  \
-         agtmls-rs digest <skill-dir>\n  \
-         agtmls-rs audit  <path> --rules <dir> [--json] [--pedantic]\n  \
-         agtmls-rs manifest <skill-dir> [--json]\n  \
-         agtmls-rs attest <manifest|capabilities> <skill-dir> --name <skill> --rules <dir>\n    \
-                          [--digest sha256:<hex>]\n  \
-         agtmls-rs verify <target> --agent <claude|codex|antigravity|aider> [--json]\n    \
-                          [--registry <dir> [--signatures] [--allowed-signers <file>]]\n  \
-         agtmls-rs signature <file> --sig <file> --allowed-signers <file> --namespace <ns>\n    \
-                          [--verify-time YYYYMMDD] [--json]\n  \
-         agtmls-rs advisories <feed> --allowed-signers <file> --lockfile <file>\n    \
-                          [--sig <file>] [--verify-time YYYYMMDD] [--json]"
-    );
+    eprintln!("{}", help::USAGE);
     ExitCode::from(2)
+}
+
+/// `--help` and `--version`: a text on standard output, and success.
+fn information(text: &str) -> ExitCode {
+    println!("{text}");
+    ExitCode::SUCCESS
 }
 
 /// `digest <skill-dir>`: the skill's content address (spec 3).
@@ -105,6 +100,8 @@ fn main() -> ExitCode {
     let target = args.get(1).map(PathBuf::from);
 
     match (command.as_str(), target) {
+        ("-h" | "--help", _) => information(&format!("{}\n\n{}", help::USAGE, help::OPTIONS)),
+        ("-V" | "--version", _) => information(concat!("agtmls-rs ", env!("CARGO_PKG_VERSION"))),
         ("digest", Some(path)) => digest_command(&path),
         ("manifest", Some(path)) => manifest_command(&path, json),
         ("audit", Some(path)) => audit(&path, rules_dir.as_deref(), json, pedantic),

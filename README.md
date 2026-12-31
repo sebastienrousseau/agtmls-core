@@ -72,6 +72,9 @@ cargo add agtmls-core
 cargo install agtmls-cli    # provides the `agtmls-rs` binary
 ```
 
+Cargo cannot install the manual page. In a clone, `make install` puts the
+binary and `man agtmls-rs` under `/usr/local`, or under `PREFIX`.
+
 ---
 
 ## Requirements

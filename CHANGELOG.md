@@ -9,6 +9,16 @@ the AgtMLS pre-1.0 policy: increments of exactly `0.0.1` on the `0.0.x` line.
 
 ## [Unreleased]
 
+### Added
+
+- `agtmls-rs` has a manual page, `man agtmls-rs`, in
+  `crates/agtmls-cli/man/`. It is written by hand, because the program
+  reads its own arguments, and a test compares it with `--help` both ways.
+  A new `Makefile` has `make install` and `make uninstall` with `PREFIX`
+  and `DESTDIR`; CI fails when the page is missing or `man` warns.
+- `agtmls-rs --help` and `--version`. Both ended with the usage error and
+  status 2 before.
+
 ## [0.0.36] - 2026-12-26
 
 **In lockstep with the AgtMLS family.** Advances `agtmls-core` and

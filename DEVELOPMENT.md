@@ -20,6 +20,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 AGTMLS_SPEC=../agtmls-spec cargo test --workspace --all-features
 RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps
+make man-check    # installs into target/stage and checks the manual page
 ```
 
 ## Layout
