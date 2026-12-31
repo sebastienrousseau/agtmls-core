@@ -1,0 +1,211 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.\" Written by hand: agtmls-rs reads its own arguments. tests/man.rs of
+.\" this crate compares this page with the output of agtmls-rs --help.
+.TH AGTMLS\-RS 1 2026-12-31 "agtmls-rs 0.0.36" "User Commands"
+.SH NAME
+agtmls-rs \- check agent skills before you trust them
+.SH SYNOPSIS
+.B agtmls\-rs
+.I command
+.RI [ argument " ...]"
+.br
+.B agtmls\-rs
+.RB [ \-\-help | \-\-version ]
+.SH DESCRIPTION
+A skill is a directory with instructions for an AI agent, in a file
+SKILL.md.
+.B agtmls\-rs
+looks for dangerous content in skills, and tells whether the installed
+skills are still the ones that were published.
+It reads files only: it changes nothing and does not use the network.
+.PP
+To check a signature it runs
+.BR ssh\-keygen (1).
+.SH COMMANDS
+.TP
+\fBdigest\fR <skill-dir>
+Print the digest of a skill: one SHA-256 value for all its files.
+.TP
+\fBaudit\fR <path>
+Report dangerous content in a file, or in all skills under a directory.
+It needs
+.BR \-\-rules .
+.TP
+\fBmanifest\fR <skill-dir>
+Print the SHA-256 value and the name of each file of a skill.
+.TP
+\fBattest\fR <manifest|capabilities> <skill-dir>
+Print a statement in the in-toto format, about the files of a skill or
+about what the skill may do.
+It needs
+.B \-\-name
+and
+.BR \-\-rules .
+.TP
+\fBverify\fR <target>
+Compare the installed skills in the project directory
+.I target
+with its lockfile, .agtmls/manifest.json.
+With
+.B \-\-registry
+also look for skills that were revoked.
+.TP
+\fBsignature\fR <file>
+Check the signature of one file.
+It needs
+.BR \-\-sig ,
+.B \-\-allowed\-signers
+and
+.BR \-\-namespace .
+.TP
+\fBadvisories\fR <feed>
+Print the installed skills that a list of advisories revokes.
+It needs
+.B \-\-allowed\-signers
+and
+.BR \-\-lockfile .
+.SH OPTIONS
+Options come after the command and its arguments.
+An option that is not known is ignored.
+.TP
+\fB\-\-agent\fR <name>
+For
+.BR verify :
+the agent the skills are installed for, one of
+.BR claude ,
+.BR codex ,
+.B antigravity
+and
+.BR aider .
+The default is
+.BR claude .
+.TP
+\fB\-\-allowed\-signers\fR <file>
+The keys that may sign, in the format of
+.BR ssh\-keygen (1).
+.B verify
+takes the file ALLOWED_SIGNERS of the registry by default.
+.TP
+\fB\-\-digest\fR sha256:<hex>
+For
+.BR "attest capabilities" :
+name this digest in the statement, not the one of the files.
+.TP
+\fB\-\-json\fR
+Print the result as JSON.
+For
+.BR audit ,
+.BR manifest ,
+.BR verify ,
+.B signature
+and
+.BR advisories .
+.TP
+\fB\-\-lockfile\fR <file>
+For
+.BR advisories :
+the lockfile that names the installed skills.
+.TP
+\fB\-\-name\fR <skill>
+For
+.BR attest :
+the name of the skill.
+.TP
+\fB\-\-namespace\fR <ns>
+For
+.BR signature :
+what the signature was made for, such as agtmls-index@v1.
+.TP
+\fB\-\-pedantic\fR
+For
+.BR audit :
+also report the invisible characters that only choose how an emoji looks.
+.TP
+\fB\-\-registry\fR <dir>
+For
+.BR verify :
+the registry with the files index.json and advisories.json.
+.TP
+\fB\-\-rules\fR <dir>
+For
+.B audit
+and
+.BR attest :
+the rules to judge by.
+They are in the directory rules of agtmls-spec.
+.TP
+\fB\-\-sig\fR <file>
+The file with the signature.
+For
+.B advisories
+the default is the name of the feed with .sig after it.
+.TP
+\fB\-\-signatures\fR
+For
+.BR verify :
+also require that the index of the registry is signed.
+.TP
+\fB\-\-verify\-time\fR YYYYMMDD
+Judge signatures as if it were this day.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a short help text and stop.
+It must be the first argument.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version and stop.
+It must be the first argument.
+.SH EXIT STATUS
+.TP
+.B 0
+Nothing is wrong.
+.B audit
+also ends with 0 when it finds only problems below HIGH.
+.TP
+.B 1
+There was an error, or
+.B audit
+found a problem that is HIGH or CRITICAL.
+.TP
+.B 2
+The command or an option is wrong or missing.
+.TP
+.B 3
+An installed skill is not the one in the lockfile, or the lockfile cannot
+be read.
+.TP
+.B 4
+A signature is missing.
+.TP
+.B 5
+A signature is wrong.
+.TP
+.B 6
+An installed skill was revoked.
+.SH EXAMPLES
+Print the digest of a skill:
+.PP
+.EX
+$ agtmls\-rs digest skills/handoff
+.EE
+.PP
+Look for dangerous content in all skills:
+.PP
+.EX
+$ agtmls\-rs audit skills \-\-rules ../agtmls\-spec/rules
+OK: zero findings
+.EE
+.PP
+Check the installed skills of the project in this directory:
+.PP
+.EX
+$ agtmls\-rs verify . \-\-agent claude
+OK: installed tree matches the lockfile
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/agtmls\-core/issues>.
+.SH SEE ALSO
+.BR agtmls\-lsp (1),
+.BR agtmls\-mcp (1),
+.BR ssh\-keygen (1)
